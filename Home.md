@@ -1,1 +1,2 @@
 # Convolutional Neural Network on an FPGA
+This wiki is used to document the development of a convolutional neural network for image recognition. In particular, this wiki contains the general gameplan for its development. Eventually, user docs may come.
