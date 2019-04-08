@@ -26,4 +26,12 @@ I believe that we can handle these issues if we pipeline the neural network inte
 1. When I visualize the operation of a neural network in general, I think of the outputs of the previous layer going into the current layer. A CNN has a convolution and feature reduction thrown into the mix, but the general idea doesn't change. The entire network pieces this together, layer by later. To me, this mental visualization seems like a pretty good way of breaking up the network into pipeline stages. We can keep the previous and current layers in fabric. We can then store the information between all (not just the previous and current) in some sort of memory. Fortunately for us, modern FPGAs come with lots of RAM resources. This does mean we will need to write some sort of controller that will access the correct information stored in the RAM, but this seems pretty doable.
 
 2. The convolutions can be stored using a similar strategy. If we can store the convolution filters and results in a RAM, we can organize it by layer, write a controller, etc.
+## Phase 3a: Develop PCIe interface PL
+In order to make this into an accelerator, we have to make it so some host system can control it. PCIe is the current standard for interfacing external hardware from a computer, so we'll pursue that route. Fortunately for us, both Intel and Xilinx offer a wealth of PCIe IP we can leverage, leaving us to develop some middleware PL to handle the abstracted signalling.
 
+In terms of requirements, the PCIe interface should be fast enough so that the host system can send input data and retrieve a result faster than the host CPU can process the data itself. This could be achieved by minimizing latency, maximizing throughput, or some combination of the two.
+
+One issue that will need to be addressed is determining how to test it without having developing a driver first while being on a limited budget. For this reason, I've labelled this phase 3a, indicating that we might rearrange it with other phase 3 tasks depending on what we learn along the way.
+
+## Phase 3b: Develop PCIe driver
+This is the software half of the PCIe interface. There are a few capabilties that I have in mind for initial support, namely for programming the convolutional filters and network weights on the fly. Additionally, the software should be able to quickly provide input data and retrieve the result.
