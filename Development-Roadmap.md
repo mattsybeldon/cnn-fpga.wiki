@@ -35,3 +35,5 @@ One issue that will need to be addressed is determining how to test it without h
 
 ## Phase 3b: Develop PCIe driver
 This is the software half of the PCIe interface. There are a few capabilties that I have in mind for initial support, namely for programming the convolutional filters and network weights on the fly. Additionally, the software should be able to quickly provide input data and retrieve the result.
+
+Since this is sort of a hobby project, we will keep the driver development simple(r) at the expense of a little latency by leveraging Windows' User Mode Driver Framework (UMDF). Since I want to experiment a little with Azure and some of their FPGA offerings, we'll stay on the Windows side of things.
